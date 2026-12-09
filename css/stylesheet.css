@@ -1,9 +1,4 @@
-@charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap");
-/* tutorial sources */
-/* goo text used on landing page tutorial from Motion Bench · https://motion-bench.vercel.app */
-/* variables */
-/* base */
 * {
   box-sizing: border-box;
 }
@@ -21,4 +16,36 @@ body {
   color: #1A1919;
   background: radial-gradient(circle at 50% 45%, #DBF097 0%, #A8C8F4 80%);
   background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: "Geist Mono", sans-serif;
+  font-weight: 700;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto 3rem;
+}
+.navigation .left-nav img {
+  max-width: 140px;
+  height: auto;
+  display: block;
+}
+.navigation .nav-links {
+  display: flex;
+  gap: 1.8rem;
+}
+.navigation .nav-links a {
+  color: #573474;
+  font-size: 0.9rem;
+  text-transform: lowercase;
+  text-decoration: none;
+}
+.navigation .nav-links a:hover {
+  color: #B83276;
+  text-decoration: underline;
 }/*# sourceMappingURL=stylesheet.css.map */
