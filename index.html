@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="css/stylesheet.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="goo" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7.4" result="goo"/>
+      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+    </filter>
+  </svg>
+
+  <div class="goo-wrap">
+    <h1 class="goo-text" aria-label="Goo Level">
+        <span class="goo-char">c</span>
+        <span class="goo-char">e</span>
+        <span class="goo-char">re</span>
+        <span class="goo-char">na</span>
+        <span class="goo-char">t</span>
+        <span class="goo-char">a</span>
+        <span class="goo-char">design</span>
+        <span class="goo-char">lab</span>
+    </h1>
+  </div>
+
+  <label class="control">
+    Goo Level
+    <input type="range" id="goo-level" min="1" max="12" step="0.5" value="1.5">
+    <output id="goo-value">4</output>
+  </label>
+
+  <p class="enter-warning"><a href="html/project1.html">enter at your own risk</a></p>
+
+  <script src="javascript/javascript.js"></script>
+</body>
+</html>
