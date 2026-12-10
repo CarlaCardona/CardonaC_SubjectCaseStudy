@@ -1,9 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap');
 
-
-// tutorial source
-// goo text used on landing page tutorial from Motion Bench: https://motion-bench.vercel.app
-
 // variables
 
 $primary-txt: 'Geist Mono', sans-serif;
@@ -12,7 +8,7 @@ $weight-body: 400;
 $weight-medium: 500;
 $weight-heading: 700;
 
-$white: white;
+$white: #ffffff;
 $body-color: #1A1919;
 $magenta: #B83276;
 $light-pink: #FFBAEA;
@@ -24,10 +20,13 @@ $universal-radius: 10px;
 $card-radius: 20px;
 $content-width: 640px;
 
-$folder-height: 460px;
+$uniform-card-width: 500px;
+$uniform-card-height: 620px;
 $tab-width: 80px;
 
-// base css
+$spring-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// base
 
 * { 
     box-sizing: border-box; 
@@ -40,12 +39,12 @@ html, body {
 
 body {
     min-height: 100vh;
-    padding: 3rem 1.5rem 5rem;
     font-family: $primary-txt;
     font-weight: $weight-medium;
     color: $body-color;
     background: radial-gradient(circle at 50% 45%, $keylime 0%, $periwinkle 80%);
     background-attachment: fixed;
+    overflow-x: hidden;
 }
 
 h1, h2, h3 {
@@ -53,14 +52,15 @@ h1, h2, h3 {
     font-weight: $weight-heading;
 }
 
-// navigation
+// nav section
 
 .navigation {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: $content-width;
-    margin: 0 auto 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 0;
 
     .left-nav img {
         max-width: 140px;
@@ -71,28 +71,61 @@ h1, h2, h3 {
     .nav-links {
         display: flex;
         gap: 1.8rem;
-    
 
         a {
             color: $purple;
             font-size: 0.9rem;
             text-transform: lowercase;
             text-decoration: none;
-    
 
-        &:hover {
-            color: $magenta;
-            text-decoration: underline;
-             }
+            &:hover {
+                color: $magenta;
+                text-decoration: underline;
+            }
         }
     }
 }
 
-// subject card
+// carousel 
+
+.cards-carousel {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    
+    padding: 110px max(2rem, calc(50vw - #{$uniform-card-width / 2})) 80px;
+    margin: 0;
+
+    &::-webkit-scrollbar {
+        height: 8px;
+    }
+    &::-webkit-scrollbar-track {
+        background: rgba(184, 50, 118, 0.1);
+        border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: $magenta;
+        border-radius: 4px;
+    }
+}
+
+.card-column {
+    flex: 0 0 $uniform-card-width;
+    width: $uniform-card-width;
+    height: $uniform-card-height;
+    scroll-snap-align: center;
+    position: relative;
+}
+
+// origin card
 
 .subject-card {
-    max-width: $content-width;
-    margin: 0 auto 4rem;
+    display: flex;
+    flex-direction: column;
     background-color: $magenta;
     border-radius: $card-radius;
     padding: 1.5rem 1.5rem 1.8rem;
@@ -125,17 +158,20 @@ h1, h2, h3 {
     .subject-body {
         background-color: $white;
         border-radius: $universal-radius;
-        padding: 2rem;
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
 
         .top-section {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
             align-items: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
 
             .profile-photo {
-                width: 150px;
-                height: 150px;
+                width: 130px;
+                height: 130px;
                 border-radius: 50%;
                 object-fit: cover;
                 flex-shrink: 0;
@@ -148,7 +184,7 @@ h1, h2, h3 {
                     color: $magenta;
                     font-size: 0.78rem;
                     font-weight: $weight-heading;
-                    margin: 0.6rem 0 0.15rem;
+                    margin: 0.4rem 0 0.1rem;
                     text-transform: uppercase;
                     letter-spacing: 0.04rem;
 
@@ -166,8 +202,9 @@ h1, h2, h3 {
         }
 
         .bottom-section {
-            border-top: 1.8px solid $magenta;
-            padding-top: 1.25rem;
+            border-top: 1.8px solid rgba(184, 50, 118, 0.3);
+            padding-top: 1rem;
+            flex: 1;
 
             .card-header {
                 color: $magenta;
@@ -175,13 +212,13 @@ h1, h2, h3 {
                 font-weight: $weight-heading;
                 text-transform: uppercase;
                 letter-spacing: 0.04rem;
-                margin: 0 0 0.5rem;
+                margin: 0 0 0.4rem;
             }
 
             p {
                 margin: 0;
                 font-size: 0.8rem;
-                line-height: 1.6;
+                line-height: 1.5;
             }
         }
     }
@@ -198,227 +235,4 @@ h1, h2, h3 {
         border-radius: 8px;
         letter-spacing: 0.05em;
     }
-}
-
-// project folder
-
-.project-folder {
-    max-width: $content-width;
-    margin: 0 auto 5rem;
-
-    input[type="radio"] {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-    }
-}
-
-.folder-container {
-    position: relative;
-    width: 100%;
-    height: $folder-height;
-}
-
-.folder-back {
-    position: absolute;
-    inset: 0;
-    background-color: $magenta;
-    border-radius: $card-radius;
-    z-index: 0; 
-}
-
-.folder-sheet {
-    position: absolute;
-    left: 2.5%;
-    right: 2.5%;
-    bottom: 0;
-    height: 94%;
-    border-radius: $card-radius $card-radius 0 0;
-    padding: 1.25rem;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3 1), z-index 0.45s ease;
-    transform: translateY(0);
-
-    .inner-sheet {
-        background: $white;
-        width: 100%;
-        height: 100%;
-        border-radius: $universal-radius;
-        padding: 1.75rem;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-
-        h2 {
-            margin-top: 0;
-            color: $magenta;
-            font-size: 1.2rem;
-        }
-
-        p {
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-    }
-
-    .sheet-tab {
-        position: absolute;
-        top: -34px;
-        width: $tab-width;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: $universal-radius $universal-radius 0 0;
-        cursor: pointer;
-        background-color: inherit;
-        user-select: none;
-
-        .tab-badge {
-            background: $purple;
-            color: $white;
-            font-size: 0.75rem;
-            font-weight: $weight-heading;
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
-    }
-}
-
-.sheet-1 {
-    background-color: $light-pink;
-    z-index: 2;
-    .sheet-tab {
-        left: 160px;
-    }
-}
-
-.sheet-2 {
-    background-color: $keylime;
-    z-index: 3;
-    .sheet-tab {
-        left: 250px;
-    }
-}
-
-.sheet-3 {
-    background-color: $periwinkle;
-    z-index: 4;
-    .sheet-tab {
-        left: 340px;
-    }
-}
-
-.folder-front {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 86%;
-    background-color: $magenta;
-    border-radius: 0 0 $card-radius $card-radius;
-    z-index: 10;
-    pointer-events: none;
-
-    .folder-front-tab {
-        position: absolute;
-        top: -34px;
-        left: 0;
-        background-color: $magenta;
-        color: $white;
-        padding: 6px 24px;
-        font-size: 1.1rem;
-        font-weight: $weight-heading;
-        border-radius: $card-radius $card-radius 0 0;
-    }
-}
-
-// radio states
-
-#tab-1:checked ~ .folder-container .sheet-1,
-#tab-2:checked ~ .folder-container .sheet-2,
-#tab-3:checked ~ .folder-container .sheet-3 {
-    transform: translateY(-90px);
-    z-index: 8;
-}
-
-// contact request section
-
-.contact-card {
-    max-width: $content-width;
-    margin: 0 auto 3rem;
-    background-color: $magenta;
-    border-radius: $card-radius;
-    padding: 2rem 2.25rem 2.25rem;
-
-    .card-title {
-        color: $white;
-        font-size: 1.4rem;
-        margin: 0 0 1.5rem;
-    }
-
-    .form-row {
-        display: flex;
-        gap: 1.5rem;
-        margin-bottom: 1.25rem;
-
-        .form-group {
-            flex: 1;
-        }
-    }
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 1.25rem;
-
-    label {
-        color: $white;
-        font-size: 0.85rem;
-        font-weight: $weight-heading;
-        margin-bottom: 0.4rem;
-    }
-
-    input, textarea {
-        font-family: $primary-txt;
-        font-size: 0.85rem;
-        border: none;
-        border-radius: $universal-radius;
-        padding: 0.75rem 1rem;
-        background-color: $white;
-        color: $body-color;
-        outline: none;
-
-        &:focus {
-            box-shadow: 0 0 0 3px $periwinkle;
-        }
-    }
-
-    textarea {
-        resize: vertical;
-        min-height: 140px;
-    }
-}
-
-    .form-actions {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 1rem;
-
-        .btn-submit {
-            font-family: $primary-txt;
-            font-weight: $weight-heading;
-            font-size: 0.95rem;
-            background-color: $periwinkle;
-            color: $magenta;
-            border: none;
-            border-radius: 8px;
-            padding: 0.6rem 2.2rem;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-
-            &:hover {
-                background-color: $white;
-                transform: translateY(-2px);
-            }
-        }
-    }
-
 }

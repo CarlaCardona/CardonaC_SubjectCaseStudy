@@ -7,22 +7,22 @@
     <link rel="stylesheet" href="../css/stylesheet.css">
 </head>
 <body>
-    <div class="navigation">
+   <body>
+    <header class="navigation">
         <div class="left-nav">
             <img src="../media/cerenata-logo.svg" alt="cerenata design lab">
         </div>
-        <div class="right-nav">
-        <div class="nav-links" id="nav-links">
-            <a href="#" target="_blank" class="nav-link">About</a>
-            <a href="#" target="_blank" class="nav-link">Projects</a>
-            <a href="#" target="_blank" class="nav-link">Contact</a>
-            <a href="#" target="_blank" class="nav-link cv">Download CV</a>
-        </div>
-        </div>
-    </div>
+        <nav class="nav-links" id="nav-links">
+            <a href="#origin" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#" class="nav-link cv">Download CV</a>
+        </nav>
+    </header>
 
-    <main>
-        <section class="subject-card" id="origin">
+    <main class="cards-carousel">
+        <!-- origin card - about me-->
+        <section class="card-column subject-card" id="origin">
             <div class="subject-header-bar">
                 <h1 class="card-title">origin</h1>
                 <span class="badge-id">787</span>
@@ -55,81 +55,83 @@
             <p class="txt-label">under observation</p>
         </section>
 
-<section class="project-folder" id="projects">
-    <input type="radio" name="folder-tab" id="tab-none">
-    <input type="radio" name="folder-tab" id="tab-1" checked>
-    <input type="radio" name="folder-tab" id="tab-2">
-    <input type="radio" name="folder-tab" id="tab-3">
+        <!-- project folder -->
+        <section class="card-column project-folder" id="projects">
+            <input type="radio" name="folder-tab" id="tab-1" checked>
+            <input type="radio" name="folder-tab" id="tab-2">
+            <input type="radio" name="folder-tab" id="tab-3">
 
-    <div class="folder-container">
-        <div class="folder-back"></div>
+            <div class="folder-container">
+                <div class="folder-back"></div>
 
-        <!-- sheet 1. $pink. -->
-        <div class="folder-sheet sheet-1">
-            <label for="tab-1" class="sheet-tab" title="project 01">
-                <span class="tab-badge">01</span>
-            </label>
-            <div class="inner-sheet">
-                <h2>Project 01</h2>
-                <p>Case study preview, description, or screenshots go here.</p>
+                <!-- pink sheet1 -->
+                <article class="folder-sheet sheet-1">
+                    <label for="tab-1" class="sheet-tab" title="project 01">
+                        <span class="tab-badge">01</span>
+                    </label>
+                    <div class="inner-sheet">
+                        <h2>Project 01</h2>
+                        <p>Case study preview, description, or screenshots go here.</p>
+                    </div>
+                </article>
+
+                <!-- keylime sheet2 -->
+                <article class="folder-sheet sheet-2">
+                    <label for="tab-2" class="sheet-tab" title="project 02">
+                        <span class="tab-badge">02</span>
+                    </label>
+                    <div class="inner-sheet">
+                        <h2>Project 02</h2>
+                        <p>Case study preview, description, or screenshots go here.</p>
+                    </div>
+                </article>
+
+                <!-- periwinkle sheet3 -->
+                <article class="folder-sheet sheet-3">
+                    <label for="tab-3" class="sheet-tab" title="project 03">
+                        <span class="tab-badge">03</span>
+                    </label>
+                    <div class="inner-sheet">
+                        <h2>Project 03</h2>
+                        <p>Case study preview, description, or screenshots go here.</p>
+                    </div>
+                </article>
+
+                <div class="folder-front">
+                    <div class="folder-front-tab">projects</div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <!-- sheet 2. $keylime. -->
-        <div class="folder-sheet sheet-2" title="project 02">
-            <label for="tab-2" class="sheet-tab">
-                <span class="tab-badge">02</span>
-            </label>
-            <div class="inner-sheet">
-                <h2>Project 02</h2>
-                <p>Case study preview, description, or screenshots go here.</p>
-            </div>
-        </div>
+        <!-- contact form -->
+        <section class="card-column contact-card" id="contact">
+            <h2 class="card-title">subject inquiries</h2>
 
-        <!-- sheet 3. $perriwinkle -->
-        <div class="folder-sheet sheet-3">
-            <label for="tab-3" class="sheet-tab" title="project 03">
-                <span class="tab-badge">03</span>
-            </label>
-            <div class="inner-sheet">
-                <h2>Project 03</h2>
-                <p>Case study preview, description, or screenshots go here.</p>
-            </div>
-        </div>
+            <form action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">name</label>
+                        <input type="text" id="name" name="name" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">email</label>
+                        <input type="email" id="email" name="email" required autocomplete="email">
+                    </div>
+                </div>
 
-        <div class="folder-front">
-            <div class="folder-front-tab">projects</div>
-        </div>
-    </div>
-</section>
+                <div class="form-group message-group">
+                    <label for="message">message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
 
-<section class="contact-card" id="contact">
-    <h2 class="card-title">subject inquiries</h2>
-
-    <form action="#" method="POST">
-        <div class="form-row">
-            <div class="form-group">
-                <label for="name">name</label>
-                <input type="text" id="name" name="name" required autocomplete="name">
-            </div>
-            <div class="form-group">
-                <label for="email">email</label>
-                <input type="email" id="email" required autocomplete="email">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label for="message">message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-        </div>
-
-        <div class="form-actions">
-            <button type="submit" class="btn-submit">submit</button>
-        </div>
-    </form>
-</section>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">submit</button>
+                </div>
+            </form>
+        </section>
     </main>
 
     <footer class="site-footer"></footer>
+</body>
 </body>
 </html>

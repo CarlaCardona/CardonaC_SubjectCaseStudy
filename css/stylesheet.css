@@ -10,12 +10,12 @@ html, body {
 
 body {
   min-height: 100vh;
-  padding: 3rem 1.5rem 5rem;
   font-family: "Geist Mono", sans-serif;
   font-weight: 500;
   color: #1A1919;
   background: radial-gradient(circle at 50% 45%, #DBF097 0%, #A8C8F4 80%);
   background-attachment: fixed;
+  overflow-x: hidden;
 }
 
 h1, h2, h3 {
@@ -27,8 +27,9 @@ h1, h2, h3 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 640px;
-  margin: 0 auto 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 0;
 }
 .navigation .left-nav img {
   max-width: 140px;
@@ -50,9 +51,40 @@ h1, h2, h3 {
   text-decoration: underline;
 }
 
+.cards-carousel {
+  display: flex;
+  gap: 40px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 110px max(2rem, 50vw - 250px) 80px;
+  margin: 0;
+}
+.cards-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+.cards-carousel::-webkit-scrollbar-track {
+  background: rgba(184, 50, 118, 0.1);
+  border-radius: 4px;
+}
+.cards-carousel::-webkit-scrollbar-thumb {
+  background: #B83276;
+  border-radius: 4px;
+}
+
+.card-column {
+  flex: 0 0 500px;
+  width: 500px;
+  height: 620px;
+  scroll-snap-align: center;
+  position: relative;
+}
+
 .subject-card {
-  max-width: 640px;
-  margin: 0 auto 4rem;
+  display: flex;
+  flex-direction: column;
   background-color: #B83276;
   border-radius: 20px;
   padding: 1.5rem 1.5rem 1.8rem;
@@ -65,7 +97,7 @@ h1, h2, h3 {
   padding: 0 0.5rem;
 }
 .subject-card .subject-header-bar .card-title {
-  color: white;
+  color: #ffffff;
   font-size: 1.6rem;
   font-weight: 700;
   margin: 0;
@@ -80,19 +112,22 @@ h1, h2, h3 {
   border-radius: 8px;
 }
 .subject-card .subject-body {
-  background-color: white;
+  background-color: #ffffff;
   border-radius: 10px;
-  padding: 2rem;
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .subject-card .subject-body .top-section {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 .subject-card .subject-body .top-section .profile-photo {
-  width: 150px;
-  height: 150px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
   -o-object-fit: cover;
      object-fit: cover;
@@ -105,7 +140,7 @@ h1, h2, h3 {
   color: #B83276;
   font-size: 0.78rem;
   font-weight: 700;
-  margin: 0.6rem 0 0.15rem;
+  margin: 0.4rem 0 0.1rem;
   text-transform: uppercase;
   letter-spacing: 0.04rem;
 }
@@ -118,8 +153,9 @@ h1, h2, h3 {
   line-height: 1.35;
 }
 .subject-card .subject-body .bottom-section {
-  border-top: 1.8px solid #B83276;
-  padding-top: 1.25rem;
+  border-top: 1.8px solid rgba(184, 50, 118, 0.3);
+  padding-top: 1rem;
+  flex: 1;
 }
 .subject-card .subject-body .bottom-section .card-header {
   color: #B83276;
@@ -127,12 +163,12 @@ h1, h2, h3 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04rem;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.4rem;
 }
 .subject-card .subject-body .bottom-section p {
   margin: 0;
   font-size: 0.8rem;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 .subject-card .txt-label {
   margin: 1.25rem 0 0;
@@ -145,204 +181,4 @@ h1, h2, h3 {
   background-color: #A8C8F4;
   border-radius: 8px;
   letter-spacing: 0.05em;
-}
-
-.project-folder {
-  max-width: 640px;
-  margin: 0 auto 5rem;
-}
-.project-folder input[type=radio] {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.folder-container {
-  position: relative;
-  width: 100%;
-  height: 460px;
-}
-
-.folder-back {
-  position: absolute;
-  inset: 0;
-  background-color: #B83276;
-  border-radius: 20px;
-  z-index: 0;
-}
-
-.folder-sheet {
-  position: absolute;
-  left: 2.5%;
-  right: 2.5%;
-  bottom: 0;
-  height: 94%;
-  border-radius: 20px 20px 0 0;
-  padding: 1.25rem;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3 1), z-index 0.45s ease;
-  transform: translateY(0);
-}
-.folder-sheet .inner-sheet {
-  background: white;
-  width: 100%;
-  height: 100%;
-  border-radius: 10px;
-  padding: 1.75rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-}
-.folder-sheet .inner-sheet h2 {
-  margin-top: 0;
-  color: #B83276;
-  font-size: 1.2rem;
-}
-.folder-sheet .inner-sheet p {
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-.folder-sheet .sheet-tab {
-  position: absolute;
-  top: -34px;
-  width: 80px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px 10px 0 0;
-  cursor: pointer;
-  background-color: inherit;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
-}
-.folder-sheet .sheet-tab .tab-badge {
-  background: #573474;
-  color: white;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-
-.sheet-1 {
-  background-color: #FFBAEA;
-  z-index: 2;
-}
-.sheet-1 .sheet-tab {
-  left: 160px;
-}
-
-.sheet-2 {
-  background-color: #DBF097;
-  z-index: 3;
-}
-.sheet-2 .sheet-tab {
-  left: 250px;
-}
-
-.sheet-3 {
-  background-color: #A8C8F4;
-  z-index: 4;
-}
-.sheet-3 .sheet-tab {
-  left: 340px;
-}
-
-.folder-front {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 86%;
-  background-color: #B83276;
-  border-radius: 0 0 20px 20px;
-  z-index: 10;
-  pointer-events: none;
-}
-.folder-front .folder-front-tab {
-  position: absolute;
-  top: -34px;
-  left: 0;
-  background-color: #B83276;
-  color: white;
-  padding: 6px 24px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  border-radius: 20px 20px 0 0;
-}
-
-#tab-1:checked ~ .folder-container .sheet-1,
-#tab-2:checked ~ .folder-container .sheet-2,
-#tab-3:checked ~ .folder-container .sheet-3 {
-  transform: translateY(-90px);
-  z-index: 8;
-}
-
-.contact-card {
-  max-width: 640px;
-  margin: 0 auto 3rem;
-  background-color: #B83276;
-  border-radius: 20px;
-  padding: 2rem 2.25rem 2.25rem;
-}
-.contact-card .card-title {
-  color: white;
-  font-size: 1.4rem;
-  margin: 0 0 1.5rem;
-}
-.contact-card .form-row {
-  display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.25rem;
-}
-.contact-card .form-row .form-group {
-  flex: 1;
-}
-.contact-card .form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1.25rem;
-}
-.contact-card .form-group label {
-  color: white;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-}
-.contact-card .form-group input, .contact-card .form-group textarea {
-  font-family: "Geist Mono", sans-serif;
-  font-size: 0.85rem;
-  border: none;
-  border-radius: 10px;
-  padding: 0.75rem 1rem;
-  background-color: white;
-  color: #1A1919;
-  outline: none;
-}
-.contact-card .form-group input:focus, .contact-card .form-group textarea:focus {
-  box-shadow: 0 0 0 3px #A8C8F4;
-}
-.contact-card .form-group textarea {
-  resize: vertical;
-  min-height: 140px;
-}
-.contact-card .form-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 1rem;
-}
-.contact-card .form-actions .btn-submit {
-  font-family: "Geist Mono", sans-serif;
-  font-weight: 700;
-  font-size: 0.95rem;
-  background-color: #A8C8F4;
-  color: #B83276;
-  border: none;
-  border-radius: 8px;
-  padding: 0.6rem 2.2rem;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-.contact-card .form-actions .btn-submit:hover {
-  background-color: white;
-  transform: translateY(-2px);
 }/*# sourceMappingURL=stylesheet.css.map */
