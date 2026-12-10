@@ -20,9 +20,9 @@ $universal-radius: 10px;
 $card-radius: 20px;
 $content-width: 640px;
 
-$uniform-card-width: 750px;
-$uniform-card-height: 620px;
-$tab-width: 80px;
+$uniform-card-width: 560px;
+$uniform-card-height: 580px;
+$tab-width: 74px;
 
 $spring-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -168,14 +168,14 @@ input[type="range"] {
 
 .cards-carousel {
     display: flex;
-    gap: 40px;
+    gap: 36px;
     overflow-x: auto;
     overflow-y: visible;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     
-    padding: 110px max(2rem, calc(50vw - #{$uniform-card-width / 2})) 80px;
+    padding: 80px max(2rem, calc(50vw - #{$uniform-card-width / 2})) 60px;
     margin: 0;
 
     &::-webkit-scrollbar {
@@ -248,8 +248,8 @@ input[type="range"] {
             margin-bottom: 1.25rem;
 
             .profile-photo {
-                width: 130px;
-                height: 130px;
+                width: 120px;
+                height: 120px;
                 border-radius: 50%;
                 object-fit: cover;
                 flex-shrink: 0;
@@ -341,16 +341,15 @@ input[type="range"] {
 
 .folder-sheet {
     position: absolute;
-    top: 15px;
-    left: 18px;
-    right: 18px;
-    bottom: 18px;
-    border-radius: $card-radius;
-    z-index: 2;
-    padding: 1rem;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 90%;
+    border-radius: $card-radius $card-radius 0 0;
+    padding: 1rem 1rem 1.8rem;
     transform: translateY(0);
-    transition: transform 0.55s $spring-easing, box-shadow 0.55s ease, z-index 0.55s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.45s $spring-easing, z-index 0.45s ease;
+    z-index: 2;
 
     .inner-sheet {
         background: $white;
@@ -358,12 +357,13 @@ input[type="range"] {
         height: 100%;
         border-radius: $universal-radius;
         padding: 1.5rem;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 
         h2 {
             margin-top: 0;
             color: $magenta;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
+            letter-spacing: -0.01em;
         }
 
         p {
@@ -383,42 +383,50 @@ input[type="range"] {
         border-radius: $universal-radius $universal-radius 0 0;
         cursor: pointer;
         background-color: inherit;
-        z-index: 12;
+        z-index: 30;
         user-select: none;
         pointer-events: auto;
 
         .tab-badge {
             background: $purple;
             color: $white;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: $weight-heading;
-            padding: 2px 8px;
-            border-radius: 6px;
+            padding: 2px 7px;
+            border-radius: 5px;
         }
+    }
+
+    &:has(.sheet-tab:hover) {
+        transform: translateY(-24px);
+        z-index: 7;
     }
 }
 
-.sheet-1 {
-    background-color: $light-pink;
-    .sheet-tab { left: 160px; }
-}
+    .sheet-1 { 
+        background-color: $light-pink;
+        .sheet-tab {
+            left: 140px;}
+        }
 
-.sheet-2 {
-    background-color: $keylime;
-    .sheet-tab { left: 250px; }
-}
+    .sheet-1 { 
+        background-color: $keylime;
+        .sheet-tab {
+            left: 222px;}
+        }
 
-.sheet-3 {
-    background-color: $periwinkle;
-    .sheet-tab { left: 340px; }
-}
+    .sheet-1 { 
+        background-color: $periwinkle;
+        .sheet-tab {
+            left: 340px;}
+        }
 
 .folder-front {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 84%;
+    height: 82%;
     background-color: $magenta;
     border-radius: 0 0 $card-radius $card-radius;
     z-index: 10;
@@ -430,23 +438,25 @@ input[type="range"] {
         left: 0;
         background-color: $magenta;
         color: $white;
-        padding: 6px 24px;
-        font-size: 1.1rem;
+        padding: 7px 22px;
+        font-size: 1.05rem;
         font-weight: $weight-heading;
-        border-radius: $card-radius $card-radius 0 0;
+        letter-spacing: -0.02em;
+        border-radius: $universal-radius $universal-radius 0 0;
         pointer-events: auto;
     }
 }
+
+
 
 // radio pop out animation
 
 #tab-1:checked ~ .folder-container .sheet-1,
 #tab-2:checked ~ .folder-container .sheet-2,
 #tab-3:checked ~ .folder-container .sheet-3 {
-    transform: translateY(-90px);
-    z-index: 15;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
-}
+    transform: translateY(-60px);
+    z-index: 8;
+    }
 
 // contact form
 
@@ -455,12 +465,12 @@ input[type="range"] {
     flex-direction: column;
     background-color: $magenta;
     border-radius: $card-radius;
-    padding: 2rem 2.25rem 2.25rem;
+    padding: 1.75rem 2rem 2rem;
 
     .card-title {
         color: $white;
         font-size: 1.4rem;
-        margin: 0 0 1.5rem;
+        margin: 0 0 1.25rem;
     }
 
     form {
@@ -471,7 +481,7 @@ input[type="range"] {
 
     .form-row {
         display: flex;
-        gap: 1.5rem;
+        gap: 1.25rem;
         margin-bottom: 1.25rem;
 
         .form-group {
@@ -482,7 +492,7 @@ input[type="range"] {
     .form-group {
         display: flex;
         flex-direction: column;
-        margin-bottom: 1.25rem;
+        margin-bottom: 1rem;
 
         &.message-group {
             flex: 1;
@@ -491,7 +501,7 @@ input[type="range"] {
 
             textarea {
                 flex: 1;
-                min-height: 180px;
+                min-height: 140px;
                 resize: none;
             }
         }
@@ -522,7 +532,7 @@ input[type="range"] {
     .form-actions {
         display: flex;
         justify-content: flex-end;
-        margin-top: 1rem;
+        margin-top: 0.75rem;
 
         .btn-submit {
             font-family: $primary-txt;
@@ -546,5 +556,7 @@ input[type="range"] {
 
 
 @media (prefers-reduced-motion: reduce) {
-  .goo-char { animation: none; }
-}
+        .goo-char { 
+            animation: none; 
+        }
+    }
