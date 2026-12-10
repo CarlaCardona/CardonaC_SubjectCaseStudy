@@ -20,7 +20,7 @@ $universal-radius: 10px;
 $card-radius: 20px;
 $content-width: 640px;
 
-$uniform-card-width: 500px;
+$uniform-card-width: 750px;
 $uniform-card-height: 620px;
 $tab-width: 80px;
 
@@ -50,6 +50,84 @@ body {
 h1, h2, h3 {
     font-family: $primary-txt;
     font-weight: $weight-heading;
+}
+
+// landign page
+
+.goo-wrap {
+    filter: url(#goo);
+    padding: 8rem 2rem;
+}
+
+.goo-text {
+  margin: 0;
+  font-size: clamp(4rem, 18vw, 10rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.04em;
+  color: $magenta;
+  line-height: 1;
+  user-select: none;
+}
+
+.goo-char {
+  display: inline-block;
+  position: relative;
+  animation: drift 2.4s ease-in-out infinite alternate;
+}
+
+.goo-char:nth-child(odd) { animation-direction: alternate-reverse; }
+.goo-char:nth-child(2) { animation-delay: 0.15s; }
+.goo-char:nth-child(3) { animation-delay: 0.3s; }
+.goo-char:nth-child(4) { animation-delay: 0.45s; }
+.goo-char:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes drift {
+  0%   { left: -0.18em; }
+  100% { left:  0.18em; }
+}
+
+.bottom-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.control {
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: $purple;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.control output {
+  min-width: 2.5ch;
+  color: $purple;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: min(320px, 60vw);
+  accent-color: $magenta;
+}
+
+.enter-warning {
+    background-color: $keylime;
+    margin-top: 2rem;
+    padding: 10px 20px;
+    border-radius: $universal-radius;
+
+    a {
+        color: $magenta;
+        text-decoration: none;
+    
+
+        &:hover {
+            color: $purple;
+        }
+    }
 }
 
 // nav section
@@ -235,4 +313,238 @@ h1, h2, h3 {
         border-radius: 8px;
         letter-spacing: 0.05em;
     }
+}
+
+// project folder
+
+.project-folder {
+    input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+.folder-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.folder-back {
+    position: absolute;
+    inset: 0;
+    background-color: $magenta;
+    border-radius: $card-radius;
+    z-index: 1; 
+}
+
+.folder-sheet {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    border-radius: $card-radius;
+    z-index: 2;
+    padding: 1rem;
+    transform: translateY(0);
+    transition: transform 0.55s $spring-easing, box-shadow 0.55s ease, z-index 0.55s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    .inner-sheet {
+        background: $white;
+        width: 100%;
+        height: 100%;
+        border-radius: $universal-radius;
+        padding: 1.5rem;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+
+        h2 {
+            margin-top: 0;
+            color: $magenta;
+            font-size: 1.2rem;
+        }
+
+        p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+    }
+
+    .sheet-tab {
+        position: absolute;
+        top: -34px;
+        width: $tab-width;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $universal-radius $universal-radius 0 0;
+        cursor: pointer;
+        background-color: inherit;
+        z-index: 12;
+        user-select: none;
+        pointer-events: auto;
+
+        .tab-badge {
+            background: $purple;
+            color: $white;
+            font-size: 0.75rem;
+            font-weight: $weight-heading;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+    }
+}
+
+.sheet-1 {
+    background-color: $light-pink;
+    .sheet-tab { left: 160px; }
+}
+
+.sheet-2 {
+    background-color: $keylime;
+    .sheet-tab { left: 250px; }
+}
+
+.sheet-3 {
+    background-color: $periwinkle;
+    .sheet-tab { left: 340px; }
+}
+
+.folder-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 84%;
+    background-color: $magenta;
+    border-radius: 0 0 $card-radius $card-radius;
+    z-index: 10;
+    pointer-events: none;
+
+    .folder-front-tab {
+        position: absolute;
+        top: -34px;
+        left: 0;
+        background-color: $magenta;
+        color: $white;
+        padding: 6px 24px;
+        font-size: 1.1rem;
+        font-weight: $weight-heading;
+        border-radius: $card-radius $card-radius 0 0;
+        pointer-events: auto;
+    }
+}
+
+// radio pop out animation
+
+#tab-1:checked ~ .folder-container .sheet-1,
+#tab-2:checked ~ .folder-container .sheet-2,
+#tab-3:checked ~ .folder-container .sheet-3 {
+    transform: translateY(-90px);
+    z-index: 15;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+// contact form
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    background-color: $magenta;
+    border-radius: $card-radius;
+    padding: 2rem 2.25rem 2.25rem;
+
+    .card-title {
+        color: $white;
+        font-size: 1.4rem;
+        margin: 0 0 1.5rem;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.25rem;
+
+        .form-group {
+            flex: 1;
+        }
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1.25rem;
+
+        &.message-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+
+            textarea {
+                flex: 1;
+                min-height: 180px;
+                resize: none;
+            }
+        }
+
+        label {
+            color: $white;
+            font-size: 0.85rem;
+            font-weight: $weight-heading;
+            margin-bottom: 0.4rem;
+        }
+
+        input, textarea {
+            font-family: $primary-txt;
+            font-size: 0.85rem;
+            border: none;
+            border-radius: $universal-radius;
+            padding: 0.75rem 1rem;
+            background-color: $white;
+            color: $body-color;
+            outline: none;
+
+            &:focus {
+                box-shadow: 0 0 0 3px $periwinkle;
+            }
+        }
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 1rem;
+
+        .btn-submit {
+            font-family: $primary-txt;
+            font-weight: $weight-heading;
+            font-size: 0.95rem;
+            background-color: $periwinkle;
+            color: $magenta;
+            border: none;
+            border-radius: 8px;
+            padding: 0.6rem 2.2rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+
+            &:hover {
+                background-color: $white;
+                transform: translateY(-2px);
+            }
+        }
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .goo-char { animation: none; }
 }

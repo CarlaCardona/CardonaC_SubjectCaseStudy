@@ -23,6 +23,98 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
+.goo-wrap {
+  filter: url(#goo);
+  padding: 8rem 2rem;
+}
+
+.goo-text {
+  margin: 0;
+  font-size: clamp(4rem, 18vw, 10rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.04em;
+  color: #B83276;
+  line-height: 1;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+.goo-char {
+  display: inline-block;
+  position: relative;
+  animation: drift 2.4s ease-in-out infinite alternate;
+}
+
+.goo-char:nth-child(odd) {
+  animation-direction: alternate-reverse;
+}
+
+.goo-char:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.goo-char:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.goo-char:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.goo-char:nth-child(5) {
+  animation-delay: 0.6s;
+}
+
+@keyframes drift {
+  0% {
+    left: -0.18em;
+  }
+  100% {
+    left: 0.18em;
+  }
+}
+.bottom-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.control {
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #573474;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.control output {
+  min-width: 2.5ch;
+  color: #573474;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type=range] {
+  width: min(320px, 60vw);
+  accent-color: #B83276;
+}
+
+.enter-warning {
+  background-color: #DBF097;
+  margin-top: 2rem;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+.enter-warning a {
+  color: #B83276;
+  text-decoration: none;
+}
+.enter-warning a:hover {
+  color: #573474;
+}
+
 .navigation {
   display: flex;
   justify-content: space-between;
@@ -59,7 +151,7 @@ h1, h2, h3 {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  padding: 110px max(2rem, 50vw - 250px) 80px;
+  padding: 110px max(2rem, 50vw - 375px) 80px;
   margin: 0;
 }
 .cards-carousel::-webkit-scrollbar {
@@ -75,8 +167,8 @@ h1, h2, h3 {
 }
 
 .card-column {
-  flex: 0 0 500px;
-  width: 500px;
+  flex: 0 0 750px;
+  width: 750px;
   height: 620px;
   scroll-snap-align: center;
   position: relative;
@@ -181,4 +273,220 @@ h1, h2, h3 {
   background-color: #A8C8F4;
   border-radius: 8px;
   letter-spacing: 0.05em;
+}
+
+.project-folder input[type=radio] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.folder-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.folder-back {
+  position: absolute;
+  inset: 0;
+  background-color: #B83276;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.folder-sheet {
+  position: absolute;
+  top: 15px;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  border-radius: 20px;
+  z-index: 2;
+  padding: 1rem;
+  transform: translateY(0);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.55s ease, z-index 0.55s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.folder-sheet .inner-sheet {
+  background: #ffffff;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.folder-sheet .inner-sheet h2 {
+  margin-top: 0;
+  color: #B83276;
+  font-size: 1.2rem;
+}
+.folder-sheet .inner-sheet p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.folder-sheet .sheet-tab {
+  position: absolute;
+  top: -34px;
+  width: 80px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  background-color: inherit;
+  z-index: 12;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  pointer-events: auto;
+}
+.folder-sheet .sheet-tab .tab-badge {
+  background: #573474;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.sheet-1 {
+  background-color: #FFBAEA;
+}
+.sheet-1 .sheet-tab {
+  left: 160px;
+}
+
+.sheet-2 {
+  background-color: #DBF097;
+}
+.sheet-2 .sheet-tab {
+  left: 250px;
+}
+
+.sheet-3 {
+  background-color: #A8C8F4;
+}
+.sheet-3 .sheet-tab {
+  left: 340px;
+}
+
+.folder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84%;
+  background-color: #B83276;
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+  pointer-events: none;
+}
+.folder-front .folder-front-tab {
+  position: absolute;
+  top: -34px;
+  left: 0;
+  background-color: #B83276;
+  color: #ffffff;
+  padding: 6px 24px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 20px 20px 0 0;
+  pointer-events: auto;
+}
+
+#tab-1:checked ~ .folder-container .sheet-1,
+#tab-2:checked ~ .folder-container .sheet-2,
+#tab-3:checked ~ .folder-container .sheet-3 {
+  transform: translateY(-90px);
+  z-index: 15;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #B83276;
+  border-radius: 20px;
+  padding: 2rem 2.25rem 2.25rem;
+}
+.contact-card .card-title {
+  color: #ffffff;
+  font-size: 1.4rem;
+  margin: 0 0 1.5rem;
+}
+.contact-card form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.contact-card .form-row {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.contact-card .form-row .form-group {
+  flex: 1;
+}
+.contact-card .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+.contact-card .form-group.message-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.contact-card .form-group.message-group textarea {
+  flex: 1;
+  min-height: 180px;
+  resize: none;
+}
+.contact-card .form-group label {
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.contact-card .form-group input, .contact-card .form-group textarea {
+  font-family: "Geist Mono", sans-serif;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  color: #1A1919;
+  outline: none;
+}
+.contact-card .form-group input:focus, .contact-card .form-group textarea:focus {
+  box-shadow: 0 0 0 3px #A8C8F4;
+}
+.contact-card .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.contact-card .form-actions .btn-submit {
+  font-family: "Geist Mono", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background-color: #A8C8F4;
+  color: #B83276;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 2.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.contact-card .form-actions .btn-submit:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goo-char {
+    animation: none;
+  }
 }/*# sourceMappingURL=stylesheet.css.map */
