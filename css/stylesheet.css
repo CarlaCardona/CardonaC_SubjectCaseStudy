@@ -48,4 +48,12 @@ h1, h2, h3 {
 .navigation .nav-links a:hover {
   color: #B83276;
   text-decoration: underline;
+}
+
+.subject-card {
+  max-width: 640px;
+  margin: 0 auto 4rem;
+  background-color: #B83276;
+  border-radius: 20px;
+  padding: 1.5rem 1.5rem 1.8rem;
 }/*# sourceMappingURL=stylesheet.css.map */

@@ -21,38 +21,41 @@
         </div>
     </div>
 
-    <div class="subject-wrapper">
-        <div class="inner-content-top">
-            <!-- OJO CARLA, if this comment isn't deleted it means you haven't added your picture -->
-            <img src="#" alt="">
-            <h2 class="card-header">Subject ID</h2>
-            <p>Carla Cardona Marrero</p>
+    <main>
+        <section class="subject-card" id="origin">
+            <div class="subject-header-bar">
+                <h1 class="card-title">origin</h1>
+                <span class="badge-id">787</span>
+            </div>
 
-            <h2 class="card-header">Place of Origin</h2>
-            <p>Puerto Rico</p>
+            <div class="subject-body">
+                <div class="top-section">
+                    <img src="../media/profile.jpg" alt="Carla Cardona Marrero" class="profile-photo">
 
-            <h2 class="card-header">Languages</h2>
-            <p>Español, English, 한국어, HTML, CSS, JavaScript</p>
+                    <div class="info-meta">
+                        <h2 class="card-header">subject id:</h2>
+                        <p>Carla Cardona Marrero</p>
 
-            <h2 class="card-header">Default Setting</h2>
-            <p>The Curious Analyst</p>
+                        <h2 class="card-header">place of origin:</h2>
+                        <p>Puerto Rico</p>
 
-            
+                        <h2 class="card-header">languages:</h2>
+                        <p>Español, English, 한국어, HTML, CSS, JavaScript</p>
 
-            
-        </div>
-        <div class="inner-content-bottom">
-            <h2 class="card-header">Subject Notes</h2>
-            <p>Subject is an experience designer, language learner, and displays a strong desire to find out.<br>
-                Works mostly on digital products, but her interests tend to wander into branding, content, music, and storytelling.<br>
-                Subject displays deep desire to communicate well and spends a great amount of time looking for ways to make things other subjects can understand, use, or feel.<br>
-                Questionable sense of humor.</p>
-        </div>
+                        <h2 class="card-header">default setting:</h2>
+                        <p>The Curious Analyst</p>
+                    </div>
+                </div>
 
-        <p class="txt-label">Under Observation</p>
-    </div>
+                <div class="bottom-section">
+                    <h2 class="card-header">subject notes:</h2>
+                    <p>Subject is an experience designer, language learner, and displays a strong desire to find out. Works mostly on digital products, but her interests tend to wander into branding, content, music, and storytelling. Subject displays deep desire to communicate well and spends a great amount of time looking for ways to make things other subjects can understand, use, or feel. Questionable sense of humor.</p>
+                </div>
+            </div>
+            <p class="txt-label">under observation</p>
+        </section>
 
-<div class="project-folder">
+<section class="project-folder" id="projects">
     <input type="radio" name="folder-tab" id="tab-none">
     <input type="radio" name="folder-tab" id="tab-1" checked>
     <input type="radio" name="folder-tab" id="tab-2">
@@ -63,8 +66,8 @@
 
         <!-- sheet 1. $pink. -->
         <div class="folder-sheet sheet-1">
-            <label for="tab-1" class="sheet-tab">
-                <span class="tab-badge">00</span>
+            <label for="tab-1" class="sheet-tab" title="project 01">
+                <span class="tab-badge">01</span>
             </label>
             <div class="inner-sheet">
                 <h2>Project 01</h2>
@@ -73,9 +76,9 @@
         </div>
 
         <!-- sheet 2. $keylime. -->
-        <div class="folder-sheet sheet-2">
+        <div class="folder-sheet sheet-2" title="project 02">
             <label for="tab-2" class="sheet-tab">
-                <span class="tab-badge">00</span>
+                <span class="tab-badge">02</span>
             </label>
             <div class="inner-sheet">
                 <h2>Project 02</h2>
@@ -85,8 +88,8 @@
 
         <!-- sheet 3. $perriwinkle -->
         <div class="folder-sheet sheet-3">
-            <label for="tab-3" class="sheet-tab">
-                <span class="tab-badge">00</span>
+            <label for="tab-3" class="sheet-tab" title="project 03">
+                <span class="tab-badge">03</span>
             </label>
             <div class="inner-sheet">
                 <h2>Project 03</h2>
@@ -94,12 +97,39 @@
             </div>
         </div>
 
-     
         <div class="folder-front">
             <div class="folder-front-tab">projects</div>
         </div>
     </div>
-</div>
-    
+</section>
+
+<section class="contact-card" id="contact">
+    <h2 class="card-title">subject inquiries</h2>
+
+    <form action="#" method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">name</label>
+                <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="email">email</label>
+                <input type="email" id="email" required autocomplete="email">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="message">message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">submit</button>
+        </div>
+    </form>
+</section>
+    </main>
+
+    <footer class="site-footer"></footer>
 </body>
 </html>
