@@ -310,7 +310,7 @@ input[type="range"] {
 
     .txt-label {
         position: absolute;
-        top: 20px;
+        top: 25px;
         left: -12px;
         z-index: 2;
         margin: 0;
@@ -326,12 +326,12 @@ input[type="range"] {
         text-align: center;
 
         color: $magenta;
-        background-color: $white;
-        border: 3px solid $magenta;
+        background-color: $keylime;
+        border: 3px solid $keylime;
         border-radius: 4px;
-        outline: 1px solid $magenta;
+        outline: 1px solid $keylime;
         outline-offset: 2px;
-        mix-blend-mode: multiply;
+        mix-blend-mode: multiply 50%;
     }
 }
 
