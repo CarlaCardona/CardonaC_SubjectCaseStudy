@@ -106,7 +106,8 @@ h1, h2, h3 {
   font-size: 0.78rem;
   font-weight: 700;
   margin: 0.6rem 0 0.15rem;
-  text-transform: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04rem;
 }
 .subject-card .subject-body .top-section .info-meta .card-header:first-of-type {
   margin-top: 0;
@@ -124,6 +125,8 @@ h1, h2, h3 {
   color: #B83276;
   font-size: 0.78rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04rem;
   margin: 0 0 0.5rem;
 }
 .subject-card .subject-body .bottom-section p {

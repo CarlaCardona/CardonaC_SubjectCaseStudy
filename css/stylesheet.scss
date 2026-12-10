@@ -149,7 +149,8 @@ h1, h2, h3 {
                     font-size: 0.78rem;
                     font-weight: $weight-heading;
                     margin: 0.6rem 0 0.15rem;
-                    text-transform: none;
+                    text-transform: uppercase;
+                    letter-spacing: 0.04rem;
 
                     &:first-of-type {
                         margin-top: 0;
@@ -172,6 +173,8 @@ h1, h2, h3 {
                 color: $magenta;
                 font-size: 0.78rem;
                 font-weight: $weight-heading;
+                text-transform: uppercase;
+                letter-spacing: 0.04rem;
                 margin: 0 0 0.5rem;
             }
 
