@@ -56,4 +56,90 @@ h1, h2, h3 {
   background-color: #B83276;
   border-radius: 20px;
   padding: 1.5rem 1.5rem 1.8rem;
+}
+.subject-card .subject-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding: 0 0.5rem;
+}
+.subject-card .subject-header-bar .card-title {
+  color: white;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.subject-card .subject-header-bar .badge-id {
+  background-color: #A8C8F4;
+  color: #B83276;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 8px;
+}
+.subject-card .subject-body {
+  background-color: white;
+  border-radius: 10px;
+  padding: 2rem;
+}
+.subject-card .subject-body .top-section {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.subject-card .subject-body .top-section .profile-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  flex-shrink: 0;
+}
+.subject-card .subject-body .top-section .info-meta {
+  flex: 1;
+}
+.subject-card .subject-body .top-section .info-meta .card-header {
+  color: #B83276;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin: 0.6rem 0 0.15rem;
+  text-transform: none;
+}
+.subject-card .subject-body .top-section .info-meta .card-header:first-of-type {
+  margin-top: 0;
+}
+.subject-card .subject-body .top-section .info-meta p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.subject-card .subject-body .bottom-section {
+  border-top: 1px dashed #B83276;
+  padding-top: 1.25rem;
+}
+.subject-card .subject-body .bottom-section .card-header {
+  color: #B83276;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.subject-card .subject-body .bottom-section p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.subject-card .txt-label {
+  margin: 1.25rem 0 0;
+  padding: 0.55rem;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #B83276;
+  background-color: #A8C8F4;
+  border-radius: 8px;
+  letter-spacing: 0.05em;
 }/*# sourceMappingURL=stylesheet.css.map */
