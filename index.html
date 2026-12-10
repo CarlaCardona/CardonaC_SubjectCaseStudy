@@ -3,13 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Landing Page</title>
-    <link rel="stylesheet" href="css/stylesheet.css">
+    <title>Project 1 | Case Study</title>
+    <link rel="stylesheet" href="../css/stylesheet.css">
 </head>
-
-
 <body>
-  <svg width="0" height="0" aria-hidden="true">
+    <header class="navigation">
+        <div class="left-nav">
+            <img src="../media/cerenata-logo.svg" alt="cerenata design lab">
+        </div>
+        <nav class="nav-links" id="nav-links">
+            <a href="#origin" class="nav-link">About</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#" class="nav-link cv">Download CV</a>
+        </nav>
+    </header>
+
+    <svg width="0" height="0" aria-hidden="true">
     <filter id="goo" color-interpolation-filters="sRGB">
       <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
       <feColorMatrix in="blur" mode="matrix"
@@ -40,10 +49,123 @@
       <input type="range" id="goo-level" min="1" max="12" step="0.5" value="1.5">
       <output id="goo-value">4</output>
     </label>
-
-    <p class="enter-warning"><a href="html/project1.html">explore subject 00959's projects</a></p>
   </div>
 
-  <script src="javascript/javascript.js"></script>
+    <main class="cards-carousel">
+        <!-- origin card - about me-->
+        <section class="card-column subject-card" id="origin">
+            <div class="subject-header-bar">
+                <h1 class="card-title">Origins</h1>
+                <span class="badge-id">001</span>
+            </div>
+
+            <div class="subject-body">
+                <div class="top-section">
+                    <div class="photo-wrap">
+                        <p class="txt-label">under observation</p>
+                        <img src="../media/profile.png" alt="Carla Cardona Marrero" class="profile-photo">
+                    </div>
+
+                    <div class="info-list">
+                        <h2 class="card-header">subject id:</h2>
+                        <p>Carla Cardona Marrero</p>
+
+                        <h2 class="card-header">place of origin:</h2>
+                        <p>Puerto Rico</p>
+
+                        <h2 class="card-header">languages:</h2>
+                        <p>Español, English, 한국어, HTML, CSS, JavaScript</p>
+
+                        <h2 class="card-header">default setting:</h2>
+                        <p>The Curious Analyst</p>
+                    </div>
+                </div>
+
+                <div class="bottom-section">
+                    <h2 class="card-header">subject notes:</h2>
+                    <p>Subject is an experience designer, language learner, and displays a strong desire to find out. Works mostly on digital products, but her interests tend to wander into branding, content, music, and storytelling. Subject displays deep desire to communicate well and spends a great amount of time looking for ways to make things other subjects can understand, use, or feel. Questionable sense of humor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- project -->
+        <section class="card-column case-study-card" id="projects">
+            <div class="case-header-bar">
+                <h1 class="card-title">The Clove Club</h1>
+                <span class="badge-id">01</span>
+            </div>
+
+            <div class="case-body">
+                <div class="case-details">
+                    <div class="detail-item">
+                        <span class="detail-label">subject:</span>
+                        <p>The Clove Club</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">discipline:</span>
+                        <p>UX/UI Design & Information Architecture</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">target audience:</span>
+                        <p>Affluent foodies & international destination diners</p>
+                    </div>
+                </div>
+
+                <div class="case-divider"></div>
+
+                <div class="case-content">
+                    <div class="case-block">
+                        <h2 class="section-title">the friction:</h2>
+                        <p>
+                            Prioritized visual minimalism over usability. Critical pain points included unreadable PDF menus, a vanishing reservation CTA, hidden cancellation policies, and an absence of food/interior imagery that felt cold rather than welcoming.
+                        </p>
+                    </div>
+
+                    <div class="case-block">
+                        <h2 class="section-title">the intervention:</h2>
+                        <p>
+                            Restructured information architecture without breaking brand heritage: converted tasting menus into native HTML, added persistent reservation CTAs, built an interactive collapsable menu, and highlighted Chef Isaac McHale’s culinary journey with real photography.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://carlacardona.github.io/TheCloveClub" target="_blank" rel="noopener noreferrer" class="txt-label action-link">
+                view live website
+            </a>
+        </section>
+
+        <!-- contact form -->
+        <section class="card-column contact-card" id="contact">
+            <h1 class="card-title">Subject Inquiries</h1>
+
+            <form action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">NAME</label>
+                        <input type="text" id="name" name="name" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">EMAIL</label>
+                        <input type="email" id="email" name="email" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group message-group">
+                    <label for="message">MESSAGE</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">SUBMIT</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Cerenata Design Lab © 2026</p>
+    </footer>
+    <script src="javascript/javascript.js"></script>
 </body>
 </html>

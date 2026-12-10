@@ -1,8 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 // variables
 
-$primary-txt: 'Geist Mono', sans-serif;
+$primary-txt: 'Geist Mono', monospaced;
+$primary-txt2: 'Roboto', sans-serif;
 
 $weight-body: 400;
 $weight-medium: 500;
@@ -21,7 +22,7 @@ $card-radius: 20px;
 $content-width: 640px;
 
 $uniform-card-width: 560px;
-$uniform-card-height: 580px;
+$uniform-card-height: auto;
 $tab-width: 74px;
 
 $spring-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -39,8 +40,7 @@ html, body {
 
 body {
     min-height: 100vh;
-    font-family: $primary-txt;
-    font-weight: $weight-medium;
+    font-family: $primary-txt2;
     color: $body-color;
     background: radial-gradient(circle at 50% 45%, $keylime 0%, $periwinkle 80%);
     background-attachment: fixed;
@@ -56,7 +56,7 @@ h1, h2, h3 {
 
 .goo-wrap {
     filter: url(#goo);
-    padding: 8rem 2rem;
+    padding: 2rem 2rem 4rem;
 }
 
 .goo-text {
@@ -206,7 +206,7 @@ input[type="range"] {
     flex-direction: column;
     background-color: $magenta;
     border-radius: $card-radius;
-    padding: 1.5rem 1.5rem 1.8rem;
+    padding: 1.5rem 1.5rem 2rem;
 
     .subject-header-bar {
         display: flex;
@@ -243,27 +243,34 @@ input[type="range"] {
 
         .top-section {
             display: flex;
-            gap: 1.5rem;
+            gap: 2.5rem;
             align-items: center;
             margin-bottom: 1.25rem;
 
-            .profile-photo {
-                width: 120px;
-                height: 120px;
-                border-radius: 50%;
-                object-fit: cover;
+            .photo-wrap {
+                position: relative;
                 flex-shrink: 0;
+                width: 200px;
+                height: 200px;
             }
 
-            .info-meta {
+            .profile-photo {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            .info-list {
                 flex: 1;
 
                 .card-header {
+                    text-transform: uppercase;
                     color: $magenta;
                     font-size: 0.78rem;
                     font-weight: $weight-heading;
                     margin: 0.4rem 0 0.1rem;
-                    text-transform: uppercase;
                     letter-spacing: 0.04rem;
 
                     &:first-of-type {
@@ -302,6 +309,130 @@ input[type="range"] {
     }
 
     .txt-label {
+        position: absolute;
+        top: 20px;
+        left: -12px;
+        z-index: 2;
+        margin: 0;
+        transform: rotate(-18deg);
+        transform-origin: top left;
+
+        padding: 0.2rem 0.5rem 0.25rem;
+        font-size: .55rem;
+        letter-spacing: 0.12em;
+        line-height: 1.2;
+        text-transform: uppercase;
+        font-weight: bold;
+        text-align: center;
+
+        color: $magenta;
+        background-color: $white;
+        border: 3px solid $magenta;
+        border-radius: 4px;
+        outline: 1px solid $magenta;
+        outline-offset: 2px;
+        mix-blend-mode: multiply;
+    }
+}
+
+// the clove club
+
+.case-study-card {
+    display: flex;
+    flex-direction: column;
+    background-color: $magenta;
+    border-radius: $card-radius;
+    padding: 1.5rem 1.5rem 1.8rem;
+
+    .case-header-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+        padding: 0 0.5rem;
+
+        .card-title {
+            color: $white;
+            font-size: 1.6rem;
+            font-weight: $weight-heading;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .badge-id {
+            background-color: $periwinkle;
+            color: $magenta;
+            font-weight: $weight-heading;
+            font-size: 1rem;
+            padding: 0.25rem 0.9rem;
+            border-radius: 8px;
+        }
+    }
+
+    .case-body {
+        background-color: $white;
+        border-radius: $universal-radius;
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        .case-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+
+            .detail-item {
+                .detail-label {
+                    color: $magenta;
+                    font-size: 0.78rem;
+                    font-weight: $weight-heading;
+                    text-transform: uppercase;
+                    letter-spacing: 0.04rem;
+                    display: block;
+                    margin-bottom: 0.1rem;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 0.8rem;
+                    line-height: 1.35;
+                }
+            }
+        }
+
+        .case-divider {
+            height: 1.8px;
+            background-color: rgba(184, 50, 118, 0.3);
+            margin: 1rem 0;
+        }
+
+        .case-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+
+            .case-block {
+                .section-title {
+                    color: $magenta;
+                    font-size: 0.78rem;
+                    font-weight: $weight-heading;
+                    text-transform: uppercase;
+                    letter-spacing: 0.04rem;
+                    margin: 0 0 0.3rem;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 0.8rem;
+                    line-height: 1.45;
+                }
+            }
+        }
+    }
+
+    .action-link {
         margin: 1.25rem 0 0;
         padding: 0.55rem;
         text-align: center;
@@ -312,151 +443,16 @@ input[type="range"] {
         background-color: $periwinkle;
         border-radius: 8px;
         letter-spacing: 0.05em;
-    }
-}
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.2s ease, transform 0.2s ease;
 
-// project folder
-
-.project-folder {
-    input[type="radio"] {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-    }
-}
-
-.folder-container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-.folder-back {
-    position: absolute;
-    inset: 0;
-    background-color: $magenta;
-    border-radius: $card-radius;
-    z-index: 1; 
-}
-
-.folder-sheet {
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 0;
-    height: 90%;
-    border-radius: $card-radius $card-radius 0 0;
-    padding: 1rem 1rem 1.8rem;
-    transform: translateY(0);
-    transition: transform 0.45s $spring-easing, z-index 0.45s ease;
-    z-index: 2;
-
-    .inner-sheet {
-        background: $white;
-        width: 100%;
-        height: 100%;
-        border-radius: $universal-radius;
-        padding: 1.5rem;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-
-        h2 {
-            margin-top: 0;
-            color: $magenta;
-            font-size: 1.3rem;
-            letter-spacing: -0.01em;
-        }
-
-        p {
-            font-size: 0.85rem;
-            line-height: 1.5;
+        &:hover {
+            background-color: $keylime;
+            transform: translateY(-2px);
         }
     }
-
-    .sheet-tab {
-        position: absolute;
-        top: -34px;
-        width: $tab-width;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: $universal-radius $universal-radius 0 0;
-        cursor: pointer;
-        background-color: inherit;
-        z-index: 30;
-        user-select: none;
-        pointer-events: auto;
-
-        .tab-badge {
-            background: $purple;
-            color: $white;
-            font-size: 0.72rem;
-            font-weight: $weight-heading;
-            padding: 2px 7px;
-            border-radius: 5px;
-        }
-    }
-
-    &:has(.sheet-tab:hover) {
-        transform: translateY(-24px);
-        z-index: 7;
-    }
-}
-
-    .sheet-1 { 
-        background-color: $light-pink;
-        .sheet-tab {
-            left: 140px;}
-        }
-
-    .sheet-1 { 
-        background-color: $keylime;
-        .sheet-tab {
-            left: 222px;}
-        }
-
-    .sheet-1 { 
-        background-color: $periwinkle;
-        .sheet-tab {
-            left: 340px;}
-        }
-
-.folder-front {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 82%;
-    background-color: $magenta;
-    border-radius: 0 0 $card-radius $card-radius;
-    z-index: 10;
-    pointer-events: none;
-
-    .folder-front-tab {
-        position: absolute;
-        top: -34px;
-        left: 0;
-        background-color: $magenta;
-        color: $white;
-        padding: 7px 22px;
-        font-size: 1.05rem;
-        font-weight: $weight-heading;
-        letter-spacing: -0.02em;
-        border-radius: $universal-radius $universal-radius 0 0;
-        pointer-events: auto;
-    }
-}
-
-
-
-// radio pop out animation
-
-#tab-1:checked ~ .folder-container .sheet-1,
-#tab-2:checked ~ .folder-container .sheet-2,
-#tab-3:checked ~ .folder-container .sheet-3 {
-    transform: translateY(-60px);
-    z-index: 8;
-    }
+}  
 
 // contact form
 
@@ -508,8 +504,9 @@ input[type="range"] {
 
         label {
             color: $white;
+            letter-spacing: 0.04rem;
             font-size: 0.85rem;
-            font-weight: $weight-heading;
+            font-weight: $weight-medium;
             margin-bottom: 0.4rem;
         }
 
@@ -537,6 +534,8 @@ input[type="range"] {
         .btn-submit {
             font-family: $primary-txt;
             font-weight: $weight-heading;
+            text-transform: uppercase;
+            letter-spacing: 0.04rem;
             font-size: 0.95rem;
             background-color: $periwinkle;
             color: $magenta;
@@ -547,11 +546,20 @@ input[type="range"] {
             transition: transform 0.2s ease, background-color 0.2s ease;
 
             &:hover {
-                background-color: $white;
+                background-color: $keylime;
                 transform: translateY(-2px);
             }
         }
     }
+}
+
+// footer
+
+.site-footer {
+    font-family: $primary-txt;
+    color: $magenta;
+    display: flex;
+    justify-content: center;
 }
 
 
