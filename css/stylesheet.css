@@ -268,4 +268,81 @@ h1, h2, h3 {
   font-size: 1.1rem;
   font-weight: 700;
   border-radius: 20px 20px 0 0;
+}
+
+#tab-1:checked ~ .folder-container .sheet-1,
+#tab-2:checked ~ .folder-container .sheet-2,
+#tab-3:checked ~ .folder-container .sheet-3 {
+  transform: translateY(-90px);
+  z-index: 8;
+}
+
+.contact-card {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  background-color: #B83276;
+  border-radius: 20px;
+  padding: 2rem 2.25rem 2.25rem;
+}
+.contact-card .card-title {
+  color: white;
+  font-size: 1.4rem;
+  margin: 0 0 1.5rem;
+}
+.contact-card .form-row {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.contact-card .form-row .form-group {
+  flex: 1;
+}
+.contact-card .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+.contact-card .form-group label {
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.contact-card .form-group input, .contact-card .form-group textarea {
+  font-family: "Geist Mono", sans-serif;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background-color: white;
+  color: #1A1919;
+  outline: none;
+}
+.contact-card .form-group input:focus, .contact-card .form-group textarea:focus {
+  box-shadow: 0 0 0 3px #A8C8F4;
+}
+.contact-card .form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.contact-card .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.contact-card .form-actions .btn-submit {
+  font-family: "Geist Mono", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background-color: #A8C8F4;
+  color: #B83276;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 2.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.contact-card .form-actions .btn-submit:hover {
+  background-color: white;
+  transform: translateY(-2px);
 }/*# sourceMappingURL=stylesheet.css.map */
