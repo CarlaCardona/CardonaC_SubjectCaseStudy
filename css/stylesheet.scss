@@ -166,7 +166,7 @@ h1, h2, h3 {
         }
 
         .bottom-section {
-            border-top: 1px dashed $magenta;
+            border-top: 1.8px solid $magenta;
             padding-top: 1.25rem;
 
             .card-header {
@@ -201,4 +201,133 @@ h1, h2, h3 {
 }
 
 // project folder
+
+.project-folder {
+    max-width: $content-width;
+    margin: 0 auto 5rem;
+
+    input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+.folder-container {
+    position: relative;
+    width: 100%;
+    height: $folder-height;
+}
+
+.folder-back {
+    position: absolute;
+    inset: 0;
+    background-color: $magenta;
+    border-radius: $card-radius;
+    z-index: 0; 
+}
+
+.folder-sheet {
+    position: absolute;
+    left: 2.5%;
+    right: 2.5%;
+    bottom: 0;
+    height: 94%;
+    border-radius: $card-radius $card-radius 0 0;
+    padding: 1.25rem;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3 1), z-index 0.45s ease;
+    transform: translateY(0);
+
+    .inner-sheet {
+        background: $white;
+        width: 100%;
+        height: 100%;
+        border-radius: $universal-radius;
+        padding: 1.75rem;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+        h2 {
+            margin-top: 0;
+            color: $magenta;
+            font-size: 1.2rem;
+        }
+
+        p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+    }
+
+    .sheet-tab {
+        position: absolute;
+        top: -34px;
+        width: $tab-width;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $universal-radius $universal-radius 0 0;
+        cursor: pointer;
+        background-color: inherit;
+        user-select: none;
+
+        .tab-badge {
+            background: $purple;
+            color: $white;
+            font-size: 0.75rem;
+            font-weight: $weight-heading;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+    }
+}
+
+.sheet-1 {
+    background-color: $light-pink;
+    z-index: 2;
+    .sheet-tab {
+        left: 160px;
+    }
+}
+
+.sheet-2 {
+    background-color: $keylime;
+    z-index: 3;
+    .sheet-tab {
+        left: 250px;
+    }
+}
+
+.sheet-3 {
+    background-color: $periwinkle;
+    z-index: 4;
+    .sheet-tab {
+        left: 340px;
+    }
+}
+
+.folder-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 86%;
+    background-color: $magenta;
+    border-radius: 0 0 $card-radius $card-radius;
+    z-index: 10;
+    pointer-events: none;
+
+    .folder-front-tab {
+        position: absolute;
+        top: -34px;
+        left: 0;
+        background-color: $magenta;
+        color: $white;
+        padding: 6px 24px;
+        font-size: 1.1rem;
+        font-weight: $weight-heading;
+        border-radius: $card-radius $card-radius 0 0;
+    }
+}
+
 

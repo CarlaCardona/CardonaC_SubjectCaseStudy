@@ -118,7 +118,7 @@ h1, h2, h3 {
   line-height: 1.35;
 }
 .subject-card .subject-body .bottom-section {
-  border-top: 1px dashed #B83276;
+  border-top: 1.8px solid #B83276;
   padding-top: 1.25rem;
 }
 .subject-card .subject-body .bottom-section .card-header {
@@ -145,4 +145,127 @@ h1, h2, h3 {
   background-color: #A8C8F4;
   border-radius: 8px;
   letter-spacing: 0.05em;
+}
+
+.project-folder {
+  max-width: 640px;
+  margin: 0 auto 5rem;
+}
+.project-folder input[type=radio] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.folder-container {
+  position: relative;
+  width: 100%;
+  height: 460px;
+}
+
+.folder-back {
+  position: absolute;
+  inset: 0;
+  background-color: #B83276;
+  border-radius: 20px;
+  z-index: 0;
+}
+
+.folder-sheet {
+  position: absolute;
+  left: 2.5%;
+  right: 2.5%;
+  bottom: 0;
+  height: 94%;
+  border-radius: 20px 20px 0 0;
+  padding: 1.25rem;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3 1), z-index 0.45s ease;
+  transform: translateY(0);
+}
+.folder-sheet .inner-sheet {
+  background: white;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.folder-sheet .inner-sheet h2 {
+  margin-top: 0;
+  color: #B83276;
+  font-size: 1.2rem;
+}
+.folder-sheet .inner-sheet p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.folder-sheet .sheet-tab {
+  position: absolute;
+  top: -34px;
+  width: 80px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  background-color: inherit;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.folder-sheet .sheet-tab .tab-badge {
+  background: #573474;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.sheet-1 {
+  background-color: #FFBAEA;
+  z-index: 2;
+}
+.sheet-1 .sheet-tab {
+  left: 160px;
+}
+
+.sheet-2 {
+  background-color: #DBF097;
+  z-index: 3;
+}
+.sheet-2 .sheet-tab {
+  left: 250px;
+}
+
+.sheet-3 {
+  background-color: #A8C8F4;
+  z-index: 4;
+}
+.sheet-3 .sheet-tab {
+  left: 340px;
+}
+
+.folder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 86%;
+  background-color: #B83276;
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+  pointer-events: none;
+}
+.folder-front .folder-front-tab {
+  position: absolute;
+  top: -34px;
+  left: 0;
+  background-color: #B83276;
+  color: white;
+  padding: 6px 24px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 20px 20px 0 0;
 }/*# sourceMappingURL=stylesheet.css.map */
